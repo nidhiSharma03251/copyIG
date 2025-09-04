@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Post</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            padding: 2rem;
+            background: #f8f9fa;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: none;
+            margin-bottom: 1rem;
+        }
+        button {
+            background: #4cafef;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover {
+            background: #3a9edc;
+        }
+        .preview {
+            margin-top: 1rem;
+        }
+        .preview img {
+            max-width: 200px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .upload-icon {
+            font-size: 40px;
+            cursor: pointer;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Update Post ✍️</h1>
+    <p><strong>id:</strong> <%= post.id %></p>
+    <p><strong>username:</strong> <%= post.username %> </p>
+
+    <form method="post" action="/posts/<%= post.id %>?_method=PATCH" enctype="multipart/form-data">
+        <textarea name="content" rows="4"><%= post.content %></textarea>
+
+        <input type="file" name="image" id="fileInput" accept="image/*" style="display: none;">
+
+        <i class="fa-solid fa-images upload-icon" onclick="document.getElementById('fileInput').click();"></i>
+
+        <div class="preview">
+            <% if (post.image) { %>
+                <p>Current Image:</p>
+                <img src="<%= post.image %>" alt="Post image">
+            <% } %>
+        </div>
+
+        <br>
+        <button type="submit">💾 Save Changes</button>
+    </form>
+</body>
+</html>
